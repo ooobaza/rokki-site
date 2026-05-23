@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рокки — официальная кошка домашнего значения</title>
+
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-soft: #121216;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --text: #f4efe6;
+      --muted: #b9afa2;
+      --gold: #c9a35a;
+      --gold-soft: #ead09a;
+      --wine: #3b121c;
+      --line: rgba(201, 163, 90, 0.35);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 28px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(201, 163, 90, 0.15), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(88, 19, 34, 0.45), transparent 35%),
+        linear-gradient(180deg, #08080a 0%, var(--bg) 45%, #050506 100%);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 8, 10, 0.7);
+      border-bottom: 1px solid rgba(201, 163, 90, 0.16);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold-soft);
+      background: linear-gradient(135deg, rgba(201, 163, 90, 0.14), rgba(255,255,255,0.02));
+      font-size: 17px;
+      line-height: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brand-mark img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    .brand-mark .brand-fallback {
+      display: none;
+      color: var(--gold-soft);
+      font-family: Georgia, serif;
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .brand-mark img.is-hidden {
+      display: none;
+    }
+
+    .brand-mark img.is-hidden + .brand-fallback {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .hero {
+      padding: 86px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--gold-soft);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(72px, 12vw, 172px);
+      line-height: 0.82;
+      letter-spacing: -0.08em;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: clamp(24px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .slogan {
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 24px);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .royal-meta {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 34px;
+      color: var(--gold-soft);
+      font-size: 15px;
+    }
+
+    .royal-meta span {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(201, 163, 90, 0.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 13px 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #f2d791);
+      color: #171006;
+      font-weight: 800;
+      border-color: transparent;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-soft);
+    }
+
+    .worship-status {
+      margin-top: 18px;
+      color: var(--gold-soft);
+      min-height: 28px;
+    }
+
+    .portrait-card {
+      position: relative;
+      min-height: 560px;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at center, rgba(201, 163, 90, 0.18), transparent 52%),
+        linear-gradient(135deg, rgba(59, 18, 28, 0.95), rgba(8,8,10,0.95));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(201, 163, 90, 0.22);
+      border-radius: 30px;
+      pointer-events: none;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: min(78vw, 340px);
+      aspect-ratio: 0.82;
+      border-radius: 46% 46% 38% 38%;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(234, 208, 154, 0.18), transparent 38%),
+        #09090b;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 80px rgba(201, 163, 90, 0.08), 0 30px 70px rgba(0,0,0,0.35);
+      margin-top: 28px;
+    }
+
+    .portrait-crown {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      color: var(--gold-soft);
+      z-index: 3;
+      filter: drop-shadow(0 10px 20px rgba(201, 163, 90, 0.25));
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      border: 1px solid rgba(234, 208, 154, 0.45);
+      background: rgba(8,8,10,0.85);
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(234, 208, 154, 0.22);
+      font-family: Georgia, serif;
+      font-size: clamp(76px, 12vw, 132px);
+      font-weight: 900;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(234, 208, 154, 0.12), transparent 42%),
+        #09090b;
+      z-index: -1;
+    }
+
+    .avatar-frame img.is-hidden {
+      display: none;
+    }
+
+    .avatar-frame img.is-hidden + .avatar-fallback {
+      z-index: 1;
+    }
+
+    .portrait-caption {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+    }
+
+    .portrait-caption strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .portrait-caption span {
+      color: var(--muted);
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 34px;
+    }
+
+    .label {
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(36px, 6vw, 76px);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 23px);
+    }
+
+    .problem-solution {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .big-card,
+    .feature-card,
+    .metric,
+    .testimonial,
+    .panel,
+    .gallery-card {
+      border: 1px solid rgba(201, 163, 90, 0.2);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.22);
+    }
+
+    .big-card {
+      padding: clamp(26px, 4vw, 46px);
+      min-height: 260px;
+    }
+
+    .big-card h3 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .solution {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(201, 163, 90, 0.24), transparent 38%),
+        var(--card-strong);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .facts {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact {
+      padding: 18px 20px;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,0.045);
+      border-radius: 18px;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      min-height: 170px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-strong);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold-soft);
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 21px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric {
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1;
+      color: var(--gold-soft);
+      letter-spacing: -0.06em;
+      margin-bottom: 10px;
+    }
+
+    .metric span {
+      color: var(--muted);
+    }
+
+    .panel {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .quiz {
+      display: grid;
+      gap: 24px;
+    }
+
+    .question {
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(201, 163, 90, 0.16);
+    }
+
+    .question p {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 163, 90, 0.24);
+      background: rgba(255,255,255,0.035);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .option input {
+      accent-color: var(--gold);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 22px;
+      color: var(--gold-soft);
+      min-height: 72px;
+      white-space: pre-line;
+    }
+
+    .oracle-box {
+      display: grid;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .oracle-text {
+      min-height: 96px;
+      padding: 26px;
+      border-radius: 22px;
+      border: 1px solid rgba(201, 163, 90, 0.22);
+      background: rgba(59, 18, 28, 0.38);
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testimonial {
+      padding: 26px;
+    }
+
+    .testimonial blockquote {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .testimonial cite {
+      color: var(--gold-soft);
+      font-style: normal;
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .gallery-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.045);
+      color: var(--gold-soft);
+      cursor: pointer;
+      font-size: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-soft);
+    }
+
+    .gallery-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(260px, 32%);
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 4px 18px;
+      scrollbar-color: var(--gold) rgba(255,255,255,0.08);
+    }
+
+    .gallery-card {
+      scroll-snap-align: start;
+      overflow: hidden;
+      min-height: 390px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .gallery-image {
+      position: relative;
+      min-height: 310px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(234, 208, 154, 0.12), transparent 42%),
+        #09090b;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-image img.is-hidden {
+      display: none;
+    }
+
+    .gallery-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(234, 208, 154, 0.22);
+      font-family: Georgia, serif;
+      font-size: 86px;
+      font-weight: 900;
+      z-index: -1;
+    }
+
+    .gallery-image img.is-hidden + .gallery-fallback {
+      z-index: 1;
+    }
+
+    .gallery-caption {
+      padding: 18px 20px;
+      border-top: 1px solid rgba(201, 163, 90, 0.18);
+      color: var(--gold-soft);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .final-cta {
+      padding-bottom: 110px;
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: clamp(34px, 7vw, 82px);
+      border-radius: 42px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 163, 90, 0.2), transparent 40%),
+        linear-gradient(135deg, rgba(59, 18, 28, 0.75), rgba(255,255,255,0.045));
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box p {
+      max-width: 560px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid rgba(201, 163, 90, 0.16);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: reveal 0.75s ease forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 54px;
+      }
+
+      .hero-grid,
+      .problem-solution,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card {
+        min-height: 500px;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metrics,
+      .testimonials {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-track {
+        grid-auto-columns: minmax(260px, 48%);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 22px, var(--max));
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .actions,
+      .options {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn,
+      .option {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .portrait-card {
+        min-height: 430px;
+        border-radius: 30px;
+        padding: 24px;
+      }
+
+      .avatar-wrap {
+        width: min(76vw, 265px);
+      }
+
+      .features,
+      .metrics,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-controls {
+        justify-content: flex-start;
+      }
+
+      .gallery-track {
+        grid-auto-columns: minmax(245px, 86%);
+      }
+
+      .gallery-card {
+        min-height: 350px;
+      }
+
+      .gallery-image,
+      .gallery-image img {
+        min-height: 270px;
+      }
+
+      .big-card,
+      .panel,
+      .feature-card,
+      .testimonial,
+      .metric,
+      .gallery-card {
+        border-radius: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="topbar">
+      <nav class="container nav" aria-label="Главная навигация Рокки">
+        <a class="brand" href="#top" aria-label="Рокки">
+          <span class="brand-mark">
+            <img src="assets/paw-logo.png" alt="Логотип Рокки" onerror="this.classList.add('is-hidden')" />
+            <span class="brand-fallback" aria-hidden="true">R</span>
+          </span>
+          <span>Рокки</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#about">О Рокки</a>
+          <a href="#features">Возможности</a>
+          <a href="#respect">Уважение</a>
+          <a href="#oracle">Пророчество</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <div class="eyebrow">Официальный статус подтверждён взглядом</div>
+            <h1>Рокки</h1>
+            <p class="subtitle">Официальная кошка домашнего значения.</p>
+            <p class="slogan">Не работает. Не обещает. Просто существует лучше всех.</p>
+
+            <div class="royal-meta">
+              <span>Домашний статус: абсолютный</span>
+              <span>Территория: диван · плед · подоконник</span>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary worship-btn" type="button">Поклониться</button>
+              <a class="btn btn-secondary" href="#respect">Оценить уровень уважения</a>
+            </div>
+
+            <p class="worship-status" id="worshipStatus" aria-live="polite">
+              Поклонений сегодня: <strong id="worshipCount">0</strong>
+            </p>
+          </div>
+
+          <aside class="portrait-card reveal" aria-label="Портретная зона Рокки">
+            <div class="avatar-wrap">
+              <div class="portrait-crown" aria-hidden="true">♛</div>
+              <div class="avatar-frame">
+                <img src="assets/rokki-avatar.jpg" alt="Официальный портрет Рокки" onerror="this.classList.add('is-hidden')" />
+                <div class="avatar-fallback" aria-hidden="true">R</div>
+              </div>
+            </div>
+
+            <div class="portrait-caption">
+              <strong>Рокки</strong>
+              <span>Официальная кошка домашнего значения</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Проблема / Решение</p>
+            <h2>Главная ошибка человечества.</h2>
+          </div>
+
+          <div class="problem-solution">
+            <article class="big-card reveal">
+              <p class="label">Проблема</p>
+              <h3>Люди до сих пор думают, что квартира принадлежит им.</h3>
+              <p class="lead">Смелое предположение. Юридически спорное. Эмоционально наивное.</p>
+            </article>
+
+            <article class="big-card solution reveal">
+              <p class="label">Решение</p>
+              <h3>Рокки.</h3>
+              <p class="lead">Один взгляд — и вся операционная система квартиры перестраивается вокруг неё.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Галерея</p>
+            <h2>Галерея официальных выходов</h2>
+            <p class="lead">Редкие кадры важной персоны в естественной среде власти.</p>
+          </div>
+
+          <div class="gallery-controls reveal" aria-label="Управление галереей">
+            <button class="gallery-btn" id="galleryPrev" type="button" aria-label="Прокрутить галерею влево">←</button>
+            <button class="gallery-btn" id="galleryNext" type="button" aria-label="Прокрутить галерею вправо">→</button>
+          </div>
+
+          <div class="gallery-track reveal" id="galleryTrack" tabindex="0" aria-label="Галерея фотографий Рокки">
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-01.jpg" alt="Рокки — контроль территории" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Контроль территории</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-02.jpg" alt="Рокки — стратегическое наблюдение" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Стратегическое наблюдение</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-03.jpg" alt="Рокки — пауза между важными решениями" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Пауза между важными решениями</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-04.jpg" alt="Рокки — официальный взгляд" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Официальный взгляд</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-05.jpg" alt="Рокки — диван под управлением" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Диван под управлением</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-06.jpg" alt="Рокки — инспекция пледа" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Инспекция пледа</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-07.jpg" alt="Рокки — тихое заседание" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Тихое заседание</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-08.jpg" alt="Рокки — наблюдение с позиции силы" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Позиция силы</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-09.jpg" alt="Рокки — дипломатическая пауза" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Дипломатическая пауза</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-10.jpg" alt="Рокки — контроль подоконника" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Контроль подоконника</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-11.jpg" alt="Рокки — закрытое совещание" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Закрытое совещание</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image">
+                <img src="assets/gallery-12.jpg" alt="Рокки — редкий официальный выход" onerror="this.classList.add('is-hidden')" />
+                <div class="gallery-fallback" aria-hidden="true">R</div>
+              </div>
+              <figcaption class="gallery-caption">Редкий официальный выход</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container about-grid">
+          <div class="section-head reveal">
+            <p class="label">О Рокки</p>
+            <h2>Не нуждается в представлении.</h2>
+            <p class="lead">
+              Рокки — кошка, которая не нуждается в представлении. Она не управляет квартирой официально,
+              но все почему-то спрашивают разрешения взглядом.
+            </p>
+          </div>
+
+          <div class="facts reveal">
+            <div class="fact">Появляется, когда сама считает нужным.</div>
+            <div class="fact">Считает диван, плед и подоконник стратегическими объектами.</div>
+            <div class="fact">Принимает решения молча, но окончательно.</div>
+            <div class="fact">Смотрит так, будто уже знает исход встречи.</div>
+            <div class="fact">Может ничего не делать и всё равно быть главной.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Возможности</p>
+            <h2>Функции, за которые никто не просил, но все приняли.</h2>
+          </div>
+
+          <div class="features">
+            <article class="feature-card reveal">
+              <div class="feature-icon">01</div>
+              <h3>Silent judging mode</h3>
+              <p>Режим молчаливой оценки включается автоматически при любом вашем решении.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon">02</div>
+              <h3>Автоматическое занятие дивана</h3>
+              <p>Любое свободное место мгновенно получает новый статус: занято Рокки.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon">03</div>
+              <h3>Контроль миски</h3>
+              <p>Миска может быть полной, но это не отменяет факта, что она пуста.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon">04</div>
+              <h3>Ночные забеги без предупреждения</h3>
+              <p>Скоростные манёвры по квартире в моменты максимальной тишины.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon">05</div>
+              <h3>Стратегическое лежание на проходе</h3>
+              <p>Оптимизация маршрутов человека через внезапные препятствия премиум-класса.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon">06</div>
+              <h3>Игнорирование по расписанию</h3>
+              <p>Персональное внимание доступно редко, недолго и не по вашей инициативе.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Метрики</p>
+            <h2>Цифры домашнего значения.</h2>
+          </div>
+
+          <div class="metrics">
+            <div class="metric reveal">
+              <strong>9</strong>
+              <span>Жизни в запасе</span>
+            </div>
+
+            <div class="metric reveal">
+              <strong>0</strong>
+              <span>Срочных задач</span>
+            </div>
+
+            <div class="metric reveal">
+              <strong>100%</strong>
+              <span>Уровень важности</span>
+            </div>
+
+            <div class="metric reveal">
+              <strong>∞</strong>
+              <span>План сна</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="respect">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Калькулятор уважения</p>
+            <h2>Проверь свой текущий статус.</h2>
+            <p class="lead">Ответь честно. Рокки всё равно уже знает.</p>
+          </div>
+
+          <div class="panel reveal">
+            <form class="quiz" id="respectForm">
+              <div class="question">
+                <p>1. Сколько раз сегодня ты восхитился Рокки?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="q1" value="0" required> 0</label>
+                  <label class="option"><input type="radio" name="q1" value="18"> 1–2</label>
+                  <label class="option"><input type="radio" name="q1" value="25"> 3+</label>
+                </div>
+              </div>
+
+              <div class="question">
+                <p>2. Уступил ли ты место на диване?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="q2" value="0" required> Нет</label>
+                  <label class="option"><input type="radio" name="q2" value="15"> Подумал об этом</label>
+                  <label class="option"><input type="radio" name="q2" value="25"> Да, конечно</label>
+                </div>
+              </div>
+
+              <div class="question">
+                <p>3. Наполнил ли ты миску без напоминаний?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="q3" value="0" required> Нет</label>
+                  <label class="option"><input type="radio" name="q3" value="15"> После взгляда</label>
+                  <label class="option"><input type="radio" name="q3" value="25"> Заранее</label>
+                </div>
+              </div>
+
+              <div class="question">
+                <p>4. Мешал ли ты Рокки спать?</p>
+                <div class="options">
+                  <label class="option"><input type="radio" name="q4" value="0" required> Да</label>
+                  <label class="option"><input type="radio" name="q4" value="12"> Немного</label>
+                  <label class="option"><input type="radio" name="q4" value="25"> Нет, я не самоубийца</label>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Рассчитать уровень уважения</button>
+            </form>
+
+            <div class="result" id="respectResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="oracle">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Пророчество Рокки</p>
+            <h2>Официальное распоряжение дня.</h2>
+          </div>
+
+          <div class="panel oracle-box reveal">
+            <button class="btn btn-primary" id="oracleBtn" type="button">Получить распоряжение Рокки</button>
+            <div class="oracle-text" id="oracleText" aria-live="polite">Распоряжение ожидает вашего запроса.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Отзывы</p>
+            <h2>Отзывы людей, которые живут на территории Рокки</h2>
+          </div>
+
+          <div class="testimonials">
+            <article class="testimonial reveal">
+              <blockquote>“Я думал, это моя квартира. Ошибался.”</blockquote>
+              <cite>— человек</cite>
+            </article>
+
+            <article class="testimonial reveal">
+              <blockquote>“Рокки молчит, но всё уже решено.”</blockquote>
+              <cite>— гость</cite>
+            </article>
+
+            <article class="testimonial reveal">
+              <blockquote>“Она посмотрела на меня, и я пересел.”</blockquote>
+              <cite>— свидетель</cite>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="container">
+          <div class="cta-box reveal">
+            <p class="label">Официальное признание</p>
+            <h2>Готов признать власть Рокки?</h2>
+            <p>Это ничего не изменит, но Рокки будет знать.</p>
+            <button class="btn btn-primary worship-btn" type="button">Поклониться ещё раз</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © Рокки. Все диваны защищены взглядом.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const worshipButtons = document.querySelectorAll(".worship-btn");
+    const worshipCount = document.getElementById("worshipCount");
+    const worshipStatus = document.getElementById("worshipStatus");
+    let bows = 0;
+
+    worshipButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        bows += 1;
+        worshipCount.textContent = bows;
+        worshipStatus.innerHTML = `Поклонений сегодня: <strong>${bows}</strong>. Рокки приняла поклонение. Возможно.`;
+      });
+    });
+
+    const respectForm = document.getElementById("respectForm");
+    const respectResult = document.getElementById("respectResult");
+
+    respectForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = new FormData(respectForm);
+      const score = ["q1", "q2", "q3", "q4"].reduce((sum, key) => {
+        return sum + Number(data.get(key) || 0);
+      }, 0);
+
+      let message;
+
+      if (score <= 35) {
+        message = `Ваш уровень уважения к Рокки: ${score}%.
+Статус: неблагонадёжный жилец.
+Рекомендация: извиниться, открыть влажный корм и не смотреть в глаза первым.`;
+      } else if (score <= 75) {
+        message = `Ваш уровень уважения к Рокки: ${score}%.
+Статус: временно допущен к дивану.
+Рекомендация: продолжать служение без лишней инициативы.`;
+      } else {
+        message = `Ваш уровень уважения к Рокки: ${score}%.
+Статус: почти приемлемый человек.
+Рекомендация: Рокки делает вид, что не заметила, но ей приятно.`;
+      }
+
+      respectResult.textContent = message;
+    });
+
+    const oracleBtn = document.getElementById("oracleBtn");
+    const oracleText = document.getElementById("oracleText");
+
+    const prophecies = [
+      "Сегодня лучше поспать.",
+      "Миска пуста, даже если полная.",
+      "Не трогай меня, я сама подойду.",
+      "Ты живёшь здесь временно.",
+      "Если предмет лежит на краю — он уже упал.",
+      "Лучшее решение дня — плед."
+    ];
+
+    oracleBtn.addEventListener("click", () => {
+      const index = Math.floor(Math.random() * prophecies.length);
+      oracleText.textContent = prophecies[index];
+    });
+
+    const galleryTrack = document.getElementById("galleryTrack");
+    const galleryPrev = document.getElementById("galleryPrev");
+    const galleryNext = document.getElementById("galleryNext");
+
+    function scrollGallery(direction) {
+      if (!galleryTrack) return;
+
+      const firstCard = galleryTrack.querySelector(".gallery-card");
+      const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 320;
+      const gap = 16;
+      galleryTrack.scrollBy({
+        left: direction * (cardWidth + gap),
+        behavior: "smooth"
+      });
+    }
+
+    if (galleryPrev && galleryNext && galleryTrack) {
+      galleryPrev.addEventListener("click", () => scrollGallery(-1));
+      galleryNext.addEventListener("click", () => scrollGallery(1));
+    }
+  </script>
+</body>
+</html>
